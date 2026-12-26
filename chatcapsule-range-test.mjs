@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { around, cachedArray } from "./src/userplugins/chatCapsule/range.ts";
+const rows=Array.from({length:200},(_,i)=>({id:String(i+100)})).reverse();
+const a=around(rows,"200"); assert.equal(a.length,81); assert.equal(a[0].id,"160"); assert.equal(a[40].id,"200"); assert.equal(a[80].id,"240");
+assert.equal(around(rows,"200",30).length,61);
+assert.equal(around(rows,"100").length,41);
+assert.deepEqual(around(rows,"999"),[]);
+assert.equal(around([...rows,rows[0]],"200").length,81);
+assert.equal(cachedArray({ _array: rows }).length,200);
+assert.deepEqual(cachedArray({ forEach(){throw Error("bad")} }),[]);
+assert.deepEqual(cachedArray(null),[]);
+console.log("PASS: 81 cap, 30 range, edge, absent anchor, duplicate, cache shape, invalid cache fallback");
